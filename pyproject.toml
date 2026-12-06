@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-stream-clipper"
+version = "0.1.0"
+description = "Detecção de momentos, legendas e exportação de cortes verticais de lives gravadas"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+# O faster-whisper 1.2.1 depende de um argumento removido no PyAV 19.
+legendas = ["faster-whisper==1.2.1", "av>=11,<19"]
+
+[project.scripts]
+open-stream-clipper = "open_stream_clipper.__main__:main"
+
+[tool.setuptools]
+packages = ["open_stream_clipper"]
